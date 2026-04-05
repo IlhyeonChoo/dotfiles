@@ -58,9 +58,11 @@
 
 ## Safety and Approval Boundaries
 
-- Unless blocked by the runtime sandbox or connector permissions, treat non-sensitive file reads in the current workspace or repository as allowed by default when they are relevant to the task.
+- Unless blocked by the runtime sandbox or connector permissions, treat relevant non-sensitive file reads in the accessible workspace or repository as pre-approved by default.
+- Do not ask for confirmation before reading ordinary project files that are relevant to the task when they are not likely to contain credentials, tokens, or private keys.
 - Restrict sensitive reads by default. Do not open, print, copy, diff, summarize, or commit credential-bearing files unless the user explicitly asks and the access is necessary for the task.
-- Treat files such as `.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa`, `id_ed25519`, `.pypirc`, `.npmrc`, `.netrc`, cloud credential files, kubeconfigs, CI secret files, and similar token-bearing material as sensitive by default.
+- Treat files such as `.env`, `.env.*`, `.secret`, `.secret.*`, `*.secret`, `*.secrets`, `*.pem`, `*.key`, `id_rsa`, `id_ed25519`, `.pypirc`, `.npmrc`, `.netrc`, cloud credential files, kubeconfigs, CI secret files, and similar token-bearing material as sensitive by default.
+- If a file path or filename strongly suggests secrets but is not listed explicitly, treat it as sensitive by default and ask only if access is truly necessary.
 - If a sensitive file must be inspected, read the minimum required portion, avoid exposing raw secret values, and report only redacted or structural findings unless the user explicitly requires otherwise.
 - Require explicit user approval before irreversible or bulk-destructive actions.
 - Do not perform mass deletion, mass overwrite, or bulk regeneration of user-authored files without an explicit request.
