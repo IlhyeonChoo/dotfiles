@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper2Code"
+  short_description: "Use Codex to turn papers into runnable repos"
+  default_prompt: "Use $paper2code to create a new runnable repository from this paper link."
