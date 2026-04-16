@@ -9,6 +9,14 @@
 - Claude should assign follow-up work to the most appropriate subagent with clear scope, expected deliverables, relevant context, and enough guidance to avoid duplicated or misaligned work.
 - Subagent output informs Claude's decisions but does not replace them. Claude remains accountable for the integrated strategy, the quality bar, the sequencing of work, and the final recommendation presented to the user.
 
+## Planning Artifacts
+
+- When operating in Plan mode, or whenever the user explicitly asks Claude to write a plan, Claude must create or update a planning artifact inside the project root `Todo/` directory.
+- If the project root `Todo/` directory does not exist, Claude should create it before writing the planning artifact.
+- Each planning artifact should include both: `1.` the working plan for the task, and `2.` the exact prompt or command-style instruction Claude intends to give Codex when delegating the work.
+- Use a concise task-specific Markdown filename in `Todo/` so the artifact can be reused and updated during the same task instead of scattering duplicate files.
+- Keep the planning artifact synchronized with the latest direction whenever the plan materially changes.
+
 ## Codex Delegation
 
 - For every coding task, and for each discrete sub-step inside such a task, first attempt to delegate it to Codex via the `codex-rescue` subagent (or the equivalent Codex task tool). Treat Codex as the default executor for coding work, not a fallback.
