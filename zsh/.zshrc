@@ -1,18 +1,45 @@
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 if [ -f "$HOME/.zshrc.secret" ]; then
   source "$HOME/.zshrc.secret"
 fi
 
-export ZSH="$HOME/.oh-my-zsh"
+# Oh My Zsh and Powerlevel10k bootstrap isn't re-entrant. Keep it single-shot per shell
+# so `source ~/.zshrc` can refresh aliases and env vars without reinitializing the prompt stack.
+if [[ -z "${__DOTFILES_ZSH_FRAMEWORK_LOADED:-}" ]]; then
+  typeset -g __DOTFILES_ZSH_FRAMEWORK_LOADED=1
 
-ZSH_THEME="powerlevel10k/powerlevel10k"
+  if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+    source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+  fi
 
-plugins=(git z zsh-autosuggestions zsh-syntax-highlighting history-substring-search rbenv)
+  export ZSH="$HOME/.oh-my-zsh"
 
-source $ZSH/oh-my-zsh.sh
+  ZSH_THEME="powerlevel10k/powerlevel10k"
+
+  plugins=(git z zsh-autosuggestions zsh-syntax-highlighting history-substring-search rbenv)
+
+  source $ZSH/oh-my-zsh.sh
+  source $HOME/dotfiles/zsh/themes/catppuccin_mocha-zsh-syntax-highlighting.zsh
+
+  # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+  [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+  test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+
+  eval "$(rbenv init - zsh)"
+
+  [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+  export NVM_DIR="$HOME/.nvm"
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+  # OpenClaw Completion
+  if [ -f "/home/ilhyeonchu/.openclaw/completions/openclaw.zsh" ]; then
+    source "/home/ilhyeonchu/.openclaw/completions/openclaw.zsh"
+  fi
+
+  typeset -g __DOTFILES_ZSH_FRAMEWORK_LOADED=loaded
+fi
+
 export PATH=$HOME/.local/bin:$PATH
 export PATH=/usr/local/cuda-12.8/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda-12.8/lib64:$LD_LIBRARY_PATH
@@ -82,20 +109,8 @@ gcom() {
 	git push
 }
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-
 #. "$HOME/.local/bin/env"
 export VCPKG_NUM_CPUS=$(nproc)
-eval "$(rbenv init - zsh)"
-
-
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Created by `pipx` on 2025-09-18 13:12:56
 export PATH="$PATH:/home/ilhyeonchu/.local/bin"
@@ -103,8 +118,3 @@ export PATH="$HOME/.local/share/gem/ruby/3.1.0/bin:$PATH"
 
 #eval $(thefuck --alias)
 #eval $(thefuck --alias FUCK)
-
-# OpenClaw Completion
-if [ -f "/home/ilhyeonchu/.openclaw/completions/openclaw.zsh" ]; then
-  source "/home/ilhyeonchu/.openclaw/completions/openclaw.zsh"
-fi
