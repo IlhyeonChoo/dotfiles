@@ -34,10 +34,50 @@ config.font = wezterm.font_with_fallback({
 config.font_size = 13.0
 config.line_height = 1.10
 config.color_schemes = { MyPreset = mycolors }
-config.color_scheme = "MyPreset"
---config.color_scheme = "Catppuccin Mocha"
+--config.color_scheme = "MyPreset"
+config.color_scheme = "Catppuccin Mocha"
+local SOLID_LEFT_ARROW = wezterm.nerdfonts.pl_right_hard_divider
+local SOLID_RIGHT_ARROW = wezterm.nerdfonts.pl_left_hard_divider
 
 config.hide_tab_bar_if_only_one_tab = true
+local function tab_title(tab_info)
+  local title = tab_info.tab_title
+  if title and #title > 0 then
+    return title
+  end
+  return tab_info.active_pane.title
+end
+
+wezterm.on("format-tab-title", function(tab, tabs, panes, cfg, hover, max_width)
+  local edge_background = "#1e1e2e"
+  local background = "#181825"
+  local foreground = "#a6adc8"
+
+  if tab.is_active then
+    background = "#313244"
+    foreground = "#cdd6f4"
+  elseif hover then
+    background = "#45475a"
+    foreground = "#cdd6f4"
+  end
+
+  local edge_foreground = background
+  local title = tab_title(tab)
+  title = wezterm.truncate_right(title, math.max(max_width - 2, 1))
+
+  return {
+    { Background = { Color = edge_background } },
+    { Foreground = { Color = edge_foreground } },
+    { Text = SOLID_LEFT_ARROW },
+    { Background = { Color = background } },
+    { Foreground = { Color = foreground } },
+    { Text = " " .. title .. " " },
+    { Background = { Color = edge_background } },
+    { Foreground = { Color = edge_foreground } },
+    { Text = SOLID_RIGHT_ARROW },
+  }
+end)
+
 config.enable_scroll_bar = false
 local dimmer = { brightness = 0.1 }
 config.background = {
@@ -50,12 +90,29 @@ config.background = {
 			--File = "C:\\Users\\ilhyeonchu\\.config\\wezterm\\download62.png",
 			--File = "C:\\Users\\ilhyeonchu\\.config\\wezterm\\sui.png",
 			--File = "C:\\Users\\ilhyeonchu\\.config\\wezterm\\hizuki2.png",
-			File = "C:\\Users\\ilhyeonchu\\.config\\wezterm\\hizuki3.png",
+			--File = "C:\\Users\\ilhyeonchu\\.config\\wezterm\\hizuki3.png",
+			--File = "C:\\Users\\ilhyeonchu\\.config\\wezterm\\105018363_p0.jpg",
+			File = "C:\\Users\\ilhyeonchu\\.config\\wezterm\\寝2.png",
 		},
 		attachment = "Fixed",
-		opacity = 1.0,
+		opacity = 0.85,
 		hsb = dimmer,
 	}
+}
+config.window_background_opacity = 0
+config.win32_system_backdrop = "Acrylic"
+config.window_decorations = "RESIZE"
+config.window_frame = {
+	active_titlebar_bg = 'rgba(0,0,0,0)',
+	active_titlebar_fg = 'rgba(0,0,0,0)',
+	active_titlebar_border_bottom = 'rgba(0,0,0,0)',
+	inactive_titlebar_bg = 'rgba(0,0,0,0)',
+	inactive_titlebar_fg = 'rgba(0,0,0,0)',
+	inactive_titlebar_border_bottom = 'rgba(0,0,0,0)',
+	button_bg = 'rgba(0,0,0,0)',
+	button_fg = 'rgba(0,0,0,0)',
+	button_hover_bg = 'rgba(0,0,0,0)',
+	button_hover_fg = 'rgba(0,0,0,0)',
 }
 
 --------------------------------------------------------------------------------------------
