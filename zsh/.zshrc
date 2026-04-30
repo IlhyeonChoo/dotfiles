@@ -18,7 +18,7 @@ if [[ -z "${__DOTFILES_ZSH_FRAMEWORK_LOADED:-}" ]]; then
   plugins=(git z zsh-autosuggestions zsh-syntax-highlighting history-substring-search rbenv)
 
   source $ZSH/oh-my-zsh.sh
-  source $HOME/dotfiles/zsh/themes/catppuccin_mocha-zsh-syntax-highlighting.zsh
+  #  source $HOME/dotfiles/zsh/themes/catppuccin_mocha-zsh-syntax-highlighting.zsh
 
   # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
   [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -29,8 +29,8 @@ if [[ -z "${__DOTFILES_ZSH_FRAMEWORK_LOADED:-}" ]]; then
   [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
   export NVM_DIR="$HOME/.nvm"
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 
   # OpenClaw Completion
   if [ -f "/home/ilhyeonchu/.openclaw/completions/openclaw.zsh" ]; then
@@ -43,8 +43,6 @@ fi
 export PATH=$HOME/.local/bin:$PATH
 export PATH=/usr/local/cuda-12.8/bin:$PATH
 export LD_LIBRARY_PATH=/usr/local/cuda-12.8/lib64:$LD_LIBRARY_PATH
-# export PATH=/usr/local/cuda-12.5/bin${PATH:+:${PATH}}
-# export LD_LIBRARY_PATH=/usr/local/cuda-12.5/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 export MyGit=~/Documents/GitHub
 export PATH="$HOME/.rbenv/bin:$PATH"
 export DOTNET_ROOT="$HOME/.dotnet"
@@ -56,15 +54,15 @@ export OBSIDIAN_VAULT="/home/ilhyeonchu/Documents/GitHub/obsidian"
 # 단축어 모음
 typeset -A shortcuts
 shortcuts=(
-    nv ".config/nvim/"
-    tm "dotfiles/tmux"
-    wez "dotfiles/wezterm"
-    blog "ilhyeon-study-log.github.io"
+  nv ".config/nvim/"
+  tm "dotfiles/tmux"
+  wez "dotfiles/wezterm"
+  blog "ilhyeon-study-log.github.io"
 )
 _get_target_dir() {
-    local shortcut=$1
-    # 단축어 모음(shortcuts) 에 있으면 변환
-    echo "${shortcuts[$shortcut]:-$shortcut}"
+  local shortcut=$1
+  # 단축어 모음(shortcuts) 에 있으면 변환
+  echo "${shortcuts[$shortcut]:-$shortcut}"
 }
 alias rc='nv ~/.zshrc'
 alias svenv='source .venv/bin/activate'
@@ -88,25 +86,25 @@ alias mygpu='ssh ilhyeonchu@100.89.211.62'
 
 # go to dotfiles directory
 cdinit() {
-    local target_dir=$(_get_target_dir "$1")
-    cd ~/$target_dir
+  local target_dir=$(_get_target_dir "$1")
+  cd ~/$target_dir
 }
 
 # go to git directory
 cdg() {
-    local target_dir=$(_get_target_dir "$1")
-    cd $MyGit/$target_dir
+  local target_dir=$(_get_target_dir "$1")
+  cd $MyGit/$target_dir
 }
 
 gccp() {
-	gcc -o $* $*.c
-	./$*
+  gcc -o $* $*.c
+  ./$*
 }
 
 gcom() {
   git add .
-	git commit -m "$*"
-	git push
+  git commit -m "$*"
+  git push
 }
 
 #. "$HOME/.local/bin/env"
