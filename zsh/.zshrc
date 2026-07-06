@@ -76,7 +76,7 @@ alias progc='cd "$MyGit/Practice-C"'
 if command -v eza >/dev/null 2>&1; then
   alias ll='eza -al --icons=auto --git --group-directories-first'
   alias la='eza -A --icons=auto --group-directories-first'
-  alias l='eza -F --icons=auto --group-directories-first'
+  alias l='eza -F --icons=always --group-directories-first'
   alias lt='eza --tree --level=2 --icons=auto --git --group-directories-first'
 else
   alias ll='ls -alF'
