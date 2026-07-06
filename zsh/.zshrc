@@ -66,12 +66,26 @@ _get_target_dir() {
 }
 alias share='cd /mnt/window_share'
 alias cdgit='cd $MyGit'
-alias cat='batcat'
+if command -v batcat >/dev/null 2>&1; then
+  alias cat='batcat'
+elif command -v bat >/dev/null 2>&1; then
+  alias cat='bat'
+fi
 alias nv='nvim'
 alias progc='cd "$MyGit/Practice-C"'
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
+if command -v eza >/dev/null 2>&1; then
+  alias ll='eza -al --icons=auto --git --group-directories-first'
+  alias la='eza -A --icons=auto --group-directories-first'
+  alias l='eza -F --icons=auto --group-directories-first'
+  alias lt='eza --tree --level=2 --icons=auto --git --group-directories-first'
+else
+  alias ll='ls -alF'
+  alias la='ls -A'
+  alias l='ls -CF'
+  if command -v tree >/dev/null 2>&1; then
+    alias lt='tree -L 2'
+  fi
+fi
 alias woldesktop='wakeonlan 74:56:3c:62:0f:65'
 alias woldesktop2='wakeonlan e0:d4:e8:60:dc:1f'
 alias wolgpu='wakeonlan 10:ff:e0:bf:f7:33 & wakeonlan 6c:1f:f7:26:c7:2a'
@@ -82,6 +96,21 @@ alias pdf='~/termpdf.py/termpdf.py'
 alias leaktest='ASAN_OPTIONS=detect_leaks=1 ./test'
 alias makejson='bear -- make'
 alias mygpu='ssh ilhyeonchu@100.89.211.62'
+if command -v gitlogue >/dev/null 2>&1; then
+  alias glogue='gitlogue'
+fi
+
+fm() {
+  if command -v spf >/dev/null 2>&1; then
+    spf "$@"
+  elif command -v lf >/dev/null 2>&1; then
+    lf "$@"
+  elif command -v ranger >/dev/null 2>&1; then
+    ranger "$@"
+  else
+    ll "$@"
+  fi
+}
 
 # go to dotfiles directory
 cdinit() {
