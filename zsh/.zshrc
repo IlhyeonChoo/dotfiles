@@ -66,7 +66,7 @@ _get_target_dir() {
 }
 alias share='cd /mnt/window_share'
 alias cdgit='cd $MyGit'
-alias cat='bat'
+alias cat='batcat'
 alias nv='nvim'
 alias progc='cd "$MyGit/Practice-C"'
 alias ll='ls -alF'
