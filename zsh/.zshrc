@@ -64,10 +64,9 @@ _get_target_dir() {
   # 단축어 모음(shortcuts) 에 있으면 변환
   echo "${shortcuts[$shortcut]:-$shortcut}"
 }
-alias rc='nv ~/.zshrc'
-alias svenv='source .venv/bin/activate'
 alias share='cd /mnt/window_share'
 alias cdgit='cd $MyGit'
+alias cat='bat'
 alias nv='nvim'
 alias progc='cd "$MyGit/Practice-C"'
 alias ll='ls -alF'
