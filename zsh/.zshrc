@@ -15,7 +15,7 @@ if [[ -z "${__DOTFILES_ZSH_FRAMEWORK_LOADED:-}" ]]; then
 
   ZSH_THEME="powerlevel10k/powerlevel10k"
 
-  plugins=(git z zsh-autosuggestions zsh-syntax-highlighting history-substring-search rbenv)
+  plugins=(git zsh-autosuggestions zsh-syntax-highlighting history-substring-search rbenv)
 
   source $ZSH/oh-my-zsh.sh
   #  source $HOME/dotfiles/zsh/themes/catppuccin_mocha-zsh-syntax-highlighting.zsh
@@ -23,6 +23,8 @@ if [[ -z "${__DOTFILES_ZSH_FRAMEWORK_LOADED:-}" ]]; then
   # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
   [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
   test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+
+  eval "$(zoxide init zsh)"
 
   eval "$(rbenv init - zsh)"
 
