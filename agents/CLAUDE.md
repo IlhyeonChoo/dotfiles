@@ -21,7 +21,7 @@
 
 ## Subagent Coordination
 
-- Claude should not delegate work to Codex, `codex-rescue`, or equivalent Codex-specific task tools.
+- Claude may delegate work to Codex (`codex:codex-rescue`, `/codex:*`) when it improves parallelism or provides an independent second opinion; Claude remains responsible for reviewing its output.
 - Claude should decide whether to handle work directly or assign it to one or more subagents based on the needs of the project.
 - Use subagents actively when they can improve context isolation, parallel investigation, specialist review, implementation quality, validation, or progress tracking.
 - Give each subagent clear scope, expected deliverables, relevant context, constraints, and any files or artifacts they should inspect.
